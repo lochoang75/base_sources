@@ -9,6 +9,6 @@
 #cmakedefine SUPPORT_TIMER_FD_WITH_POLL 1
 /*#cmakedefine USE_SYSTEMD_LOGGER  1 */
 /*#cmakedefine USE_SYSLOG_LOGGER  1 */
-/*#cmakedefine USE_STDLOG_LOGGER  1 */
-#cmakedefine USE_FILE_LOGGER  1
+#cmakedefine USE_STDLOG_LOGGER  1
+/*#cmakedefine USE_FILE_LOGGER  1 */
 #endif /*MODULE_CONFIG_H*/

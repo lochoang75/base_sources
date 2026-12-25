@@ -42,7 +42,7 @@ int main()
     for(i = 0; i < SIZE; i++) {
         assert(threadpool_add(pool, &dummy_task, NULL, 0) == 0);
     }
-    assert(threadpool_destroy(pool, threadpool_graceful) == 0);
+    assert(threadpool_destroy(pool, eTHREADPOOL_GRACEFUL_FLAG) == 0);
     assert(left == 0);
 
     pthread_mutex_destroy(&lock);

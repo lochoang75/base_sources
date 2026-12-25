@@ -70,3 +70,5 @@ mkdir build
 cd build && cmake ..
 make
 ```
+## Note
+This product code is written by hand, handmade..

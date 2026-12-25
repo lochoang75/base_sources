@@ -48,15 +48,15 @@ extern "C" {
 typedef struct threadpool_t threadpool_t;
 
 typedef enum {
-    threadpool_invalid        = -1,
-    threadpool_lock_failure   = -2,
-    threadpool_queue_full     = -3,
-    threadpool_shutdown       = -4,
-    threadpool_thread_failure = -5
+    eTHREADPOOL_INVALID        = -1,
+    eTHREADPOOL_LOCK_FAILURE   = -2,
+    eTHREADPOOL_QUEUE_FULL     = -3,
+    eTHREADPOOL_SHUTDOWN       = -4,
+    eTHREADPOOL_THREAD_FAILURE = -5
 } threadpool_error_t;
 
 typedef enum {
-    threadpool_graceful       = 1
+    eTHREADPOOL_GRACEFUL_FLAG = 1
 } threadpool_destroy_flags_t;
 
 /**

@@ -13,3 +13,7 @@ endif (BUILD_CURL_EXAMPLE_APP)
 if (BUILD_VIRTUAL_ADDR_EXAMPLE_APP)
 add_subdirectory(virtual_address)
 endif (BUILD_VIRTUAL_ADDR_EXAMPLE_APP)
+
+if (BUILD_HTTP_SERVER_APP)
+add_subdirectory(http_server)
+endif (BUILD_HTTP_SERVER_APP)

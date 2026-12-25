@@ -3,7 +3,7 @@
 
 const char *s_level_tag[] = {
     "EMER",
-    "ALERT"
+    "ALERT",
     "CRIT",
     "ERR",
     "WARN",

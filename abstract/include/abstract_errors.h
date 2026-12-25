@@ -6,6 +6,7 @@ typedef enum {
     kNO_MEM = -1,
     kINVALID_MEM = -2,
     kTRY_AGAIN = -3,
-    kERROR = -4
+    kINVALID_INPUT = -4,
+    kERROR = -5
 } base_error_t;
 #endif /*ABSTRACT_ERRORS_H*/
