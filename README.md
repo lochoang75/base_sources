@@ -70,5 +70,18 @@ mkdir build
 cd build && cmake ..
 make
 ```
+## Testing
+Unit tests and coverage are maintained by Claude (AI), acting as the project tester.
+- **Writes** the unit tests (`unit_*` files in each module's `test` folder) and the `unit_test` folder
+- **Does not edit** the handwritten source code
+- **Proposes** fixes with file, line and explanation; the owner decides and applies them
+
+Run all unit tests and print the coverage report:
+```bash
+unit_test/run_coverage.sh
+```
+The script builds in `/tmp`. It needs `cmake`, `pkg-config`, `python3` and the libsystemd development files.
+A failed test can point to a known bug in the source: see `unit_test/proposed_fixes.patch` for the proposed fixes.
+
 ## Note
 This product code is written by hand, handmade..

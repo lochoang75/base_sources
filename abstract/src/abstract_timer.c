@@ -80,7 +80,11 @@ int timer_open(const struct timer_info *info)
 
     if (posix_timer_is_initialized() == 0)
     {
-        posix_timer_open(timer_mon.time_slice_ms, posix_timer_expire_interval_callback, &timer_mon);
+        if (posix_timer_open(timer_mon.time_slice_ms, posix_timer_expire_interval_callback, &timer_mon) != 0)
+        {
+            BLOG(LOG_ERR, "Failed to open timer");
+            return -1;
+        }
     }
 
     struct timer_instance *new_timer = malloc((sizeof(struct timer_instance)));
@@ -89,6 +93,7 @@ int timer_open(const struct timer_info *info)
         BLOG(LOG_ERR, "Failed to allocate memory size %d", sizeof(struct timer_instance));
         return -1;
     }
+    memset(new_timer, 0, sizeof(struct timer_instance));
     _timer_info_clone(&(new_timer->info), info);
     new_timer->fd_mon = NULL;
     new_timer->id = list_get_size(&timer_mon.timer_head);
@@ -237,6 +242,7 @@ static struct mon_event_handler timer_fd_handler = {
     .open = _timer_fd_open,
     .on_read = _timer_fd_on_read,
     .on_write = NULL,
+    .on_exception = _timer_fd_exception_handle,
     .on_terminate = _timer_fd_on_terminate
 };
 
@@ -254,19 +260,23 @@ int timer_fd_open(struct scheduler_mon *mon, const struct timer_info *info)
         BLOG(LOG_ERR, "Unable to allocate mem size %d", sizeof(struct timer_instance));
         return ret;
     }
+    memset(timer, 0, sizeof(struct timer_instance));
     _timer_info_clone(&timer->info, info);
     struct mon_request_info *mon_request = make_request_info("timer_fd", &timer_fd_handler);
     if (mon_request == NULL)
     {
         BLOG(LOG_ERR, "Unable to allocate mon request data");
+        free(timer);
         return ret;
     }
     set_request_open_mode(mon_request, eMON_OPEN_MODE_READ);
     set_request_user_data(mon_request, timer);
     ret = register_handler(mon, mon_request);
+    free(mon_request);
     if (ret < 0)
     {
         BLOG(LOG_INFO, "Unable to register handler for timerfd");
+        free(timer);
         return ret;
     }
     return 0;

@@ -5,6 +5,8 @@
 #include <unistd.h>
 #include <errno.h>
 
+#include "fdmon_action.h"
+
 #include "linked_list.h"
 #include "blogger.h"
 
@@ -215,7 +217,7 @@ static void close_scheduler_impl(struct scheduler_action *action)
     free(epoll_mon);
 }
 
-struct scheduler_action *epollfd_open_mon()
+struct scheduler_action *epollfd_open_mon(void)
 {
     struct epoll_fd_mon *epoll_mon = malloc(sizeof(struct epoll_fd_mon));
     if (epoll_mon == NULL)

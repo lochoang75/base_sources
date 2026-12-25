@@ -4,6 +4,7 @@
 #include "abstract_string_helper.h"
 
 #include "blogger.h"
+#include "fdmon_action.h"
 #include "mon_factory.h"
 
 struct scheduler_mon {
@@ -72,5 +73,10 @@ void close_scheduler(scheduler_mon_t *scheduler)
 
 int start_scheduler(scheduler_mon_t *scheduler)
 {
+    if (scheduler == NULL)
+    {
+        return -1;
+    }
+
     return scheduler->action->start_scheduler(scheduler->action);
 }

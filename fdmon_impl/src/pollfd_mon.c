@@ -2,8 +2,8 @@
 
 #include <stdlib.h>
 #include <poll.h>
-#include <stdbool.h>
 #include <errno.h>
+#include "fdmon_action.h"
 
 #include "blogger.h"
 #define POLL_DEFAULT_EVENTS     POLLERR | POLLHUP | POLLNVAL
@@ -257,7 +257,7 @@ static void close_scheduler_impl(struct scheduler_action *action)
     free(pollfd_mon);
 }
 
-struct scheduler_action *pollfd_open_mon()
+struct scheduler_action *pollfd_open_mon(void)
 {
     BLOG_ENTER();
     struct poll_fd_mon *poll_mon = malloc(sizeof(struct poll_fd_mon));

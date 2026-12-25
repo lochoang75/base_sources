@@ -1,0 +1,39 @@
+# Naming rules already used in this project, plus common bug patterns.
+# Used for reports only: see unit_test/run_lint.sh
+Checks: >
+  -*,
+  readability-identifier-naming,
+  bugprone-*,
+  clang-analyzer-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-reserved-identifier,
+  -bugprone-narrowing-conversions,
+  -bugprone-assignment-in-if-condition,
+  -bugprone-multi-level-implicit-pointer-conversion,
+  -clang-analyzer-optin.core.EnumCastOutOfRange,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
+HeaderFilterRegex: '.*'
+ExcludeHeaderFilterRegex: '.*/third_party/.*'
+CheckOptions:
+  # C: lower_case. A leading underscore marks private functions.
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.FunctionIgnoredRegexp: '^_[a-z0-9_]+$'
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  # C++ globals may be gCamelCase, and private static members are mCamelCase
+  readability-identifier-naming.GlobalVariableIgnoredRegexp: '^[gm][A-Z][A-Za-z0-9]*$'
+  readability-identifier-naming.GlobalVariableCase: lower_case
+  # lower_case in C, CamelCase in C++
+  readability-identifier-naming.StructIgnoredRegexp: '^(_?[a-z][a-z0-9_]*|[A-Z][A-Za-z0-9]*)$'
+  readability-identifier-naming.StructCase: lower_case
+  readability-identifier-naming.TypedefCase: lower_case
+  readability-identifier-naming.TypedefSuffix: _t
+  # eNAME for enum values, kNAME for error codes
+  readability-identifier-naming.EnumConstantIgnoredRegexp: '^k[A-Z][A-Z0-9_]*$'
+  readability-identifier-naming.EnumConstantCase: UPPER_CASE
+  readability-identifier-naming.EnumConstantPrefix: e
+  # C++ classes: CamelCase, private members mCamelCase
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.MethodCase: CamelCase
+  readability-identifier-naming.PrivateMemberCase: CamelCase
+  readability-identifier-naming.PrivateMemberPrefix: m

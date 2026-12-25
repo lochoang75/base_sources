@@ -9,6 +9,8 @@ int main(int argc __attribute_maybe_unused__, char *argv[])
     signal_handler_init();
     BLOG(LOG_DEBUG, "Parse user config for server ...");
     // Parse user config in predefine server
+    BLOG(LOG_DEBUG, "Init scheduler ....");
+    // Init main scheduler for app
     BLOG(LOG_DEBUG, "Start all worker thread ....");
     // Start server worker thread pool
     BLOG(LOG_DEBUG, "Start server event loop ....");

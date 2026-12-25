@@ -19,10 +19,11 @@ socket_data_t *socket_data_alloc_empty(const size_t data_size)
     if (sock_data == NULL)
     {
         BLOG(LOG_ERR, "Failed to allocate memory size %u, errno %d", TOTAL_SOCKET_DATA_SIZE(data_size), errno);
-        return kNO_MEM;
+        return NULL;
     }
     BLOG(LOG_DEBUG, "Memory allocate at %p", sock_data);
     memset(sock_data, 0, TOTAL_SOCKET_DATA_SIZE(data_size));
+    sock_data->data_size = data_size;
     return sock_data;
 }
 
@@ -65,12 +66,12 @@ socket_data_t *socket_data_clone_inst(const socket_data_t *base)
     if (base == NULL)
     {
         BLOG(LOG_ERR, "Input instance is NULL");
-        return kINVALID_MEM;
+        return NULL;
     }
     socket_data_t *sock_data = socket_data_alloc_with_data(base->buffer, base->data_size);
     if (sock_data == NULL)
     {
-        return kNO_MEM;
+        return NULL;
     }
     sock_data->src_addr = base->src_addr;
     sock_data->dest_addr = base->dest_addr;

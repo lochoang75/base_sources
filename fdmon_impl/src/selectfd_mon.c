@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <sys/select.h>
 
+#include "fdmon_action.h"
 #include "linked_list.h"
 #include "blogger.h"
 
@@ -210,7 +211,7 @@ static void close_scheduler_impl(struct scheduler_action *action)
     free(select_mon);
 }
 
-struct scheduler_action *selectfd_open_mon()
+struct scheduler_action *selectfd_open_mon(void)
 {
     struct select_fd_mon *select_mon = malloc(sizeof(struct select_fd_mon));
     if (select_mon == NULL)
