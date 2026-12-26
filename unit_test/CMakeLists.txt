@@ -100,6 +100,15 @@ foreach(type POLL SELECT EPOLL)
             WRAP poll select epoll_wait DEFS MON_TYPE=eMON_USE_${type} MON_IS_${type})
 endforeach()
 
+# The eventfd wake-up and the request queue of the epoll monitor
+ut_test(unit_event_fd_handler SOURCE fdmon_impl/test/unit_event_fd_handler.c
+        LIBS cov_fdmon cov_abstract cov_fdmon cov_abstract cov_posix_timer ut_log_stub WRAP eventfd)
+target_include_directories(unit_event_fd_handler PRIVATE ${ROOT}/fdmon_impl/internal)
+ut_test(unit_epoll_request_queue SOURCE fdmon_impl/test/unit_epoll_request_queue.c
+        LIBS cov_abstract cov_fdmon cov_abstract cov_posix_timer ut_log_stub WRAP epoll_wait epoll_create1)
+# Each of its 12 tests may run into the 3 second limit of ut_run_in_child()
+set_tests_properties(unit_epoll_request_queue PROPERTIES TIMEOUT 60)
+
 ut_test(unit_threadpool SOURCE threadpool/test/unit_threadpool.c LIBS cov_threadpool ut_log_stub
         WRAP pthread_create pthread_cond_init pthread_cond_broadcast)
 ut_test(unit_signal_handler SOURCE signal_handler/test/unit_signal_handler.c

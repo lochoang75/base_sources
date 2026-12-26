@@ -187,6 +187,66 @@ static void test_destroy_releases_everything(void **state)
     assert_int_equal(ut_count_open_fds() - fds, 0);
 }
 
+/* ---- The remaining callbacks that the monitor can call ---- */
+static bool read_without_event_fails(void)
+{
+    return deliver_read() == -1; /* nothing was written: EAGAIN */
+}
+
+static void test_read_without_event_fails(void **state)
+{
+    (void)state;
+    assert_int_equal(ut_run_in_child(read_without_event_fails), 0);
+}
+
+static void test_open_makes_new_fd(void **state)
+{
+    (void)state;
+    close(registered.fd); /* open() replaces it */
+    registered.fd = registered.handler->open("event_fd", registered.user_data);
+    assert_true(registered.fd > 0);
+    assert_int_equal(event_fd_trigger_new_event(evfd, 1), 0);
+    assert_true(is_readable());
+}
+
+static void test_open_failure(void **state)
+{
+    (void)state;
+    close(registered.fd);
+    eventfd_fails = true;
+    assert_int_equal(registered.handler->open("event_fd", registered.user_data), -1);
+    assert_int_equal(event_fd_trigger_new_event(evfd, 1), -1);
+}
+
+static void test_write_event_is_ignored(void **state)
+{
+    (void)state;
+    struct mon_event event = {.fd = registered.fd, .user_data = registered.user_data};
+    assert_int_equal(registered.handler->on_write(NULL, &event), 0);
+    assert_int_equal(callback_calls, 0);
+}
+
+static void test_exception_without_scheduler_fails(void **state)
+{
+    (void)state;
+    struct mon_event event = {.fd = registered.fd, .user_data = registered.user_data};
+    assert_int_equal(registered.handler->on_exception(NULL, &event), -1);
+}
+
+/* The monitor calls close() and then on_terminate(), which frees the handler */
+static void test_terminate_releases_handler(void **state)
+{
+    (void)state;
+    int fds = ut_count_open_fds();
+    long memory = ut_malloc_balance();
+    struct mon_event event = {.fd = registered.fd, .user_data = registered.user_data};
+    registered.handler->close(registered.fd, registered.user_data);
+    assert_int_equal(registered.handler->on_terminate(NULL, &event), 0);
+    evfd = NULL; /* freed, so teardown must not use it */
+    assert_int_equal(ut_malloc_balance() - memory, -1);
+    assert_int_equal(ut_count_open_fds() - fds, -1);
+}
+
 #define EVFD_TEST(name) cmocka_unit_test_setup_teardown(name, setup, teardown)
 int main(void)
 {
@@ -200,6 +260,12 @@ int main(void)
         EVFD_TEST(test_register_errors),
         EVFD_TEST(test_make_errors),
         EVFD_TEST(test_destroy_releases_everything),
+        EVFD_TEST(test_read_without_event_fails),
+        EVFD_TEST(test_open_makes_new_fd),
+        EVFD_TEST(test_open_failure),
+        EVFD_TEST(test_write_event_is_ignored),
+        EVFD_TEST(test_exception_without_scheduler_fails),
+        EVFD_TEST(test_terminate_releases_handler),
     };
     return cmocka_run_group_tests(tests, NULL, NULL);
 }
