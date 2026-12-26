@@ -57,8 +57,6 @@ static  base_error_t list_add_tail(struct list_node *list, struct list_node *nod
     list->prev->next = node;
     list->prev = node;
     return kSUCCESS;
-
-    return kERROR;
 }
 
 static base_error_t list_add_head(struct list_node *list, struct list_node *node)
