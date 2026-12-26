@@ -3,6 +3,7 @@ set(fdmon_impl_src     ${CMAKE_CURRENT_SOURCE_DIR}/src/pollfd_mon.c
                         ${CMAKE_CURRENT_SOURCE_DIR}/src/selectfd_mon.c
                         ${CMAKE_CURRENT_SOURCE_DIR}/src/mon_factory.c
                         ${CMAKE_CURRENT_SOURCE_DIR}/src/epollfd_mon.c
+                        ${CMAKE_CURRENT_SOURCE_DIR}/src/event_fd_handler.c
     )
 add_library(${library_name} STATIC ${fdmon_impl_src})
 target_include_directories(${library_name} PRIVATE  ${CMAKE_CURRENT_SOURCE_DIR}/include

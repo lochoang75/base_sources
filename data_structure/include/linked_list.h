@@ -57,8 +57,6 @@ static  base_error_t list_add_tail(struct list_node *list, struct list_node *nod
     list->prev->next = node;
     list->prev = node;
     return kSUCCESS;
-
-    return kERROR;
 }
 
 static base_error_t list_add_head(struct list_node *list, struct list_node *node)
@@ -77,7 +75,7 @@ static base_error_t list_add_head(struct list_node *list, struct list_node *node
 
 static base_error_t list_remove(struct list_node *node)
 {
-    base_error_t ret = kINVALID_MEM;
+    base_error_t ret = kSUCCESS;
     struct list_node *prev = node->prev;
     struct list_node *next = node->next;
     prev->next = next;
@@ -102,9 +100,16 @@ static base_error_t list_splice(struct list_node *list, struct list_node **other
     {
         return kINVALID_MEM;
     }
-    struct list_node *other_tail = (*other)->prev;
-    list->prev->next = (*other)->next;
-    list->prev = other_tail;
+    struct list_node *first = (*other)->next;
+    struct list_node *last = (*other)-> prev;
+    if (first != *other)
+    {
+        list->prev->next = first;
+        first->prev = list->prev;
+        last->next = list;
+        list->prev = last;
+        list_init(*other);
+    }
     *other = NULL;
     return kSUCCESS;
 }

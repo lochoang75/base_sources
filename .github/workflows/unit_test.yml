@@ -1,0 +1,62 @@
+name: Unit test, coverage and lint
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # with pipefail, so "script | tee" keeps the script's result
+
+jobs:
+  unit_test:
+    name: Unit test and coverage
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 15
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git gcc g++ make cmake pkg-config libsystemd-dev python3
+      - uses: actions/checkout@v4
+      - name: Run unit tests and measure coverage
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          trap 'echo "\`\`\`" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          unit_test/run_coverage.sh /tmp/unit_test | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: |
+            /tmp/unit_test/build.log
+            /tmp/unit_test/test.log
+            /tmp/unit_test/coverage.txt
+
+  lint:
+    name: Syntax, naming and format
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 15
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git gcc g++ make cmake pkg-config libsystemd-dev \
+            clang-tidy clang-format cppcheck libreadline-dev libncurses-dev
+      - uses: actions/checkout@v4
+      - name: Allow git to read the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Run checks (only syntax errors fail the job)
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          trap 'echo "\`\`\`" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          unit_test/run_lint.sh --errors-only /tmp/lint | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-reports
+          path: /tmp/lint/*.txt

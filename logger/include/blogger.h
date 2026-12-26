@@ -37,7 +37,7 @@ extern "C"
 void blog_init(int level, const char *app_name);
 void blog_print(int level, const char *fmt, ...);
 void blog_print_raw(int level, const char *fmt, ...);
-void blog_deinit();
+void blog_deinit(void);
 
 #ifdef __cplusplus
 }

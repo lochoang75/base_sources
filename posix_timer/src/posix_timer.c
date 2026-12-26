@@ -63,7 +63,7 @@ int posix_timer_open(time_t interval_ms, posix_timer_expire_cb_t cb,  void *user
     return 0;
 }
 
-void posix_timer_close()
+void posix_timer_close(void)
 {
     if (data.is_initialized)
     {
@@ -78,7 +78,7 @@ void posix_timer_close()
     }
 }
 
-int posix_timer_is_initialized()
+int posix_timer_is_initialized(void)
 {
     return (int)data.is_initialized;
 }

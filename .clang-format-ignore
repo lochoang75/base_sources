@@ -1,0 +1,7 @@
+third_party/*
+build/*
+# Based on an external project (Mathias Brossard), which has its own style
+threadpool/src/threadpool.c
+threadpool/include/threadpool.h
+# GNU readline sample program
+apps/readline_shell/test/readline_example.c

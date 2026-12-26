@@ -12,14 +12,16 @@ ALLOC_MEM_FUNC struct mon_request_info *clone_request_info(struct mon_request_in
     }
 
     struct mon_request_info *clone = malloc(sizeof(struct mon_request_info) + info->file_name_len);
-    if (info == NULL)
+    if (clone == NULL)
     {
         BLOG(LOG_ERR, "Unable to allocate memory");
+        return NULL;
     }
     memset(clone, 0, sizeof(struct mon_request_info) + info->file_name_len);
     clone->file_name = clone->ext_data;
     clone->file_name_len = info->file_name_len;
     clone->open_mode = info->open_mode;
+    clone->fd = info->fd;
     clone->handler = info->handler;
     clone->user_data = info->user_data;
     memcpy(clone->file_name, info->file_name, info->file_name_len);

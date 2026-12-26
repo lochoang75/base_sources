@@ -1,0 +1,27 @@
+# Describes the style already used in this project. Used for reports only:
+# see unit_test/run_lint.sh
+BasedOnStyle: LLVM
+IndentWidth: 4
+AccessModifierOffset: -4
+ColumnLimit: 200 # same as CPPLINT.cfg
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  AfterControlStatement: Always
+  AfterExternBlock: true
+  AfterStruct: false
+  AfterEnum: false
+  AfterClass: false
+  BeforeElse: false
+  BeforeWhile: false
+IndentExternBlock: NoIndent
+AllowShortFunctionsOnASingleLine: Empty
+SortIncludes: Never # the include order can matter
+ReflowComments: false
+FixNamespaceComments: false
+MaxEmptyLinesToKeep: 2
+InsertNewlineAtEOF: false
+KeepEmptyLines:
+  AtStartOfFile: true
+  AtStartOfBlock: true
+  AtEndOfFile: true

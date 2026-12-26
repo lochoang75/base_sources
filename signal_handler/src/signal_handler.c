@@ -5,7 +5,7 @@
 #include <string.h>
 #include <execinfo.h>
 
-static void print_backtrace()
+static void print_backtrace(void)
 {
     void *array[10];
     char **backtrace_strings;

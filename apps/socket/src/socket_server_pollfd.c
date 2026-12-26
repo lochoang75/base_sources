@@ -74,7 +74,7 @@ static int server_fd_open(const char *file_name __attribute__((unused)), void *u
     int server_fd;
     int opt = 1;
 
-    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) == 0) {
+    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         BLOG(LOG_ERR, "Socket failed");
         return -1;
     }
@@ -133,12 +133,14 @@ static int server_fd_read_handle(scheduler_mon_t *scheduler, struct mon_event *e
     int new_socket = -1;
     if ((new_socket = accept(server_fd, address, (socklen_t*)&addrlen)) < 0) {
         BLOG(LOG_ERR, "Accept");
+        free(buffer);
         return -1;
     }
     struct mon_request_info *client_request = make_request_info("client_addr", &client_fd_handler);
     set_request_fd(client_request, new_socket);
     set_request_user_data(client_request, buffer);
     register_handler(scheduler, client_request);
+    free(client_request);
     BLOG_EXIT();
     return 0;
 }
